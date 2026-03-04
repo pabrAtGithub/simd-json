@@ -475,6 +475,15 @@ fn min_i64() {
 }
 
 #[test]
+fn min_i64_minus_one() {
+    let mut d = String::from(r#"{"my_value": -9223372036854775809}"#);
+    let d = unsafe { d.as_bytes_mut() };
+    let v_serde: serde_json::Value = serde_json::from_slice(d).expect("");
+    let v_simd: serde_json::Value = from_slice(d).expect(""); // fails here
+    assert_eq!(v_simd, v_serde);
+}
+
+#[test]
 fn map2() {
     let mut d = String::from(r#"[{"\u0000":null}]"#);
     let d = unsafe { d.as_bytes_mut() };
